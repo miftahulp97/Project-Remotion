@@ -1,0 +1,27 @@
+name: Render AI Video Studio
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Render MP4
+        run: npx remotion render src/index.ts MainVideo out/ai-video-studio.mp4 --codec h264
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-video-studio-mp4
+          path: out/ai-video-studio.mp4
+          retention-days: 7
